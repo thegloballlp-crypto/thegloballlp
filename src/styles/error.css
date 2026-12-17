@@ -1,0 +1,5 @@
+.not-found { min-height: 60vh; padding: 110px max(7vw, 24px); background: #f6f1e7; color: #252a25; }
+.not-found__code { font-size: .72rem; letter-spacing: .18em; font-weight: 700; color: #e47c45; margin-bottom: 20px; }
+.not-found h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(3rem, 7vw, 6rem); line-height: .92; letter-spacing: -.05em; margin-bottom: 28px; }
+.not-found p:not(.not-found__code) { color: #687068; margin-bottom: 34px; }
+.not-found a { color: inherit; text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; font-weight: 700; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 6px; }

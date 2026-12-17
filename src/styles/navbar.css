@@ -1,0 +1,199 @@
+
+nav {
+  padding: 12px max(5vw, 24px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 5;
+  color: #f6f1e7;
+  min-height: 76px;
+  position: sticky;
+  top: 0;
+  backdrop-filter: saturate(1.4) blur(10px);
+  background-color: rgba(37, 42, 37, .94);
+  border-bottom: 1px solid rgba(246, 241, 231, .08);
+}
+
+nav .logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+nav .logo a {
+  height: 50px;
+  width: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f6f1e7;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+nav .logo img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  margin-right: 0;
+}
+
+.logo-name { font-size: .58rem; line-height: 1.15; letter-spacing: .12em; font-weight: 700; color: #f6f1e7; margin-left: 12px; }
+
+/* nav .logo h1 {
+  font-size: 1.1rem;
+  background: rgba(1, 73, 171);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+} */
+
+nav ul {
+  list-style: none;
+  display: flex;
+}
+
+nav ul li {
+  margin-left: 1.8rem;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: #d9d8c9;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 8px 0;
+}
+
+nav ul li a { position: relative; }
+nav ul li a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: #e47c45; transition: right .3s var(--ease); }
+nav ul li a:hover::after, nav ul li a.active::after { right: 0; }
+nav ul li a:hover {
+  color: #e47c45;
+}
+
+.nav-catalogue-link { color: #f6f1e7; border: 1px solid #7b8273; padding: 11px 13px; text-decoration: none; font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; transition: background-color .25s ease, border-color .25s ease, color .25s ease, transform .25s ease; }
+.nav-catalogue-link b { display: inline-block; color: #e47c45; font-size: 1rem; margin-left: 12px; transition: transform .25s ease, color .25s ease; }
+
+.nav-catalogue-link:hover,
+.nav-catalogue-link:focus-visible { color: #252a25; background: #e47c45; border-color: #e47c45; transform: translateY(-2px); }
+
+.nav-catalogue-link:hover b,
+.nav-catalogue-link:focus-visible b { color: #252a25; transform: translate(3px, -2px); }
+
+.hamburger {
+  border: 0;
+  padding: 4px;
+  background: transparent;
+  display: none;
+  cursor: pointer;
+}
+
+.hamburger .line {
+  width: 25px;
+  height: 1px;
+  background-color: #f6f1e7;
+  display: block;
+  margin: 7px auto;
+  transition: all 0.3s ease-in-out;
+}
+
+.hamburger-active {
+  transition: all 0.3s ease-in-out;
+  transition-delay: 0.6s;
+  transform: rotate(45deg);
+}
+
+.hamburger-active .line:nth-child(2) {
+  width: 0px;
+}
+
+.hamburger-active .line:nth-child(1),
+.hamburger-active .line:nth-child(3) {
+  transition-delay: 0.3s;
+}
+
+.hamburger-active .line:nth-child(1) {
+  transform: translateY(12px);
+}
+
+.hamburger-active .line:nth-child(3) {
+  transform: translateY(-5px) rotate(90deg);
+}
+
+.menubar {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: min(320px, 86vw);
+  height: 100vh;
+  padding: 20% 0;
+  background: #252a25;
+  transition: all 0.5s ease-in;
+  z-index: 4;
+}
+
+.menubar-active {
+  left: 0;
+  box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+}
+
+.menubar ul {
+  padding: 0;
+  list-style: none;
+}
+
+.menubar ul li {
+  margin-bottom: 32px;
+}
+
+.menubar ul li a {
+  text-decoration: none;
+  color: #f6f1e7;
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-weight: 400;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.menubar ul li a:hover {
+  color: #e47c45;
+}
+
+@media screen and (max-width: 900px) {
+  nav { padding-left: 24px; padding-right: 24px; }
+
+  .hamburger {
+    display: block;
+  }
+
+  nav ul {
+    display: none;
+  }
+
+  .nav-catalogue-link { display: none; }
+}
+
+@media screen and (max-width: 520px) {
+  nav { min-height: 68px; padding: 9px 18px; }
+
+  nav .logo a { width: 44px; height: 44px; }
+  .logo-name { font-size: .52rem; margin-left: 9px; }
+
+  .menubar { padding: 115px 28px; }
+  .menubar ul { width: 100%; }
+  .menubar ul li { margin-bottom: 26px; }
+  .menubar ul li a { display: block; padding: 10px 0; }
+}
+nav ul li a.active, .menubar ul li a.active { color: #e47c45; }
+.menubar { visibility: hidden; transition: left .4s ease, visibility 0s linear .4s; }
+.menubar-active { visibility: visible; transition: left .4s ease; }
+.menu-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); z-index: 3; }
+.menubar ul li a { display: block; }
