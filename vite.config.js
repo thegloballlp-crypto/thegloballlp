@@ -8,7 +8,11 @@ export default defineConfig({
     assetsInlineLimit: 4096,
     rollupOptions: {
       output: {
-        manualChunks: { vendor: ['react', 'react-dom', 'react-router-dom'] },
+        codeSplitting: {
+          groups: [
+            { name: 'vendor', test: /node_modules[\\/](react|react-dom|react-router-dom)[\\/]/ },
+          ],
+        },
       },
     },
   },
