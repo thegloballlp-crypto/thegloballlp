@@ -35,7 +35,7 @@ const Footer = () => {
         </div>
       </div>
       <div className="footer__bottom">
-        <span>© {year} Global Production and Distribution LLP</span>
+        <span suppressHydrationWarning>{`© ${year} Global Production and Distribution LLP`}</span>
         <span>Made to be carried.</span>
       </div>
     </footer>

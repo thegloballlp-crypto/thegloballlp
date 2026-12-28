@@ -12,7 +12,7 @@ const Home = () => {
         <div className="home-hero__copy">
           <p className="eyebrow">Jute bags / made with intention</p>
           <h1>Good design<br /><em>goes places.</em></h1>
-          <p>Reusable totes with a natural soul and a distinctly original point of view.</p>
+          <p>Reusable jute tote bags with a natural soul and a distinctly original point of view.</p>
           <Link className="home-link" to="/product">View the collection <span>↗</span></Link>
         </div>
         <div className="home-hero__image">
@@ -35,22 +35,22 @@ const Home = () => {
           <p>From expressive gifting to dependable workday carry, every style is made to be used, reused and remembered.</p>
         </div>
         <figure className="home-statement__image">
-          <img src={statementImage} alt="Jute tote bag from the everyday collection" />
+          <img src={statementImage} alt="Jute tote bag from the everyday collection" loading="lazy" decoding="async" />
           <figcaption>Natural texture / considered detail</figcaption>
         </figure>
       </section>
 
       <section className="home-category home-category--warm">
         <div className="home-category__intro"><p className="eyebrow">01 / Gift & designer</p><h2>Colour that<br /><em>travels.</em></h2><Link to="/product">Explore gift bags ↗</Link></div>
-        <ImageCollege products={giftAndDesigner.slice(0, 4)} showLabels={false} />
+        <ImageCollege products={giftAndDesigner.slice(0, 4)} noun="designer jute gift bag" showLabels={false} />
       </section>
       <section className="home-category home-category--light">
-        <ImageCollege products={officeAndLaptop.slice(0, 4)} showLabels={false} />
+        <ImageCollege products={officeAndLaptop.slice(0, 4)} noun="jute office bag" showLabels={false} />
         <div className="home-category__intro"><p className="eyebrow">02 / Office & laptop</p><h2>Work, with<br /><em>good taste.</em></h2><Link to="/product">Explore office bags ↗</Link></div>
       </section>
       <section className="home-category home-category--dark">
         <div className="home-category__intro"><p className="eyebrow">03 / Black & gold art</p><h2>Carry a<br /><em>conversation.</em></h2><Link to="/product">Explore art bags ↗</Link></div>
-        <ImageCollege products={[...goldenArtTotes, sideBags[0]]} showLabels={false} />
+        <ImageCollege products={[...goldenArtTotes, sideBags[0]]} noun="jute art tote bag" showLabels={false} />
       </section>
 
       <section className="home-process" aria-labelledby="process-title">

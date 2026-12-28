@@ -1,5 +1,5 @@
 
-nav {
+.site-nav {
   padding: 12px max(5vw, 24px);
   display: flex;
   justify-content: space-between;
@@ -14,13 +14,13 @@ nav {
   border-bottom: 1px solid rgba(246, 241, 231, .08);
 }
 
-nav .logo {
+.site-nav .logo {
   display: flex;
   align-items: center;
   height: 100%;
 }
 
-nav .logo a {
+.site-nav .logo a {
   height: 50px;
   width: 50px;
   display: flex;
@@ -31,7 +31,7 @@ nav .logo a {
   overflow: hidden;
 }
 
-nav .logo img {
+.site-nav .logo img {
   height: 100%;
   width: 100%;
   object-fit: contain;
@@ -48,16 +48,16 @@ nav .logo img {
   -webkit-text-fill-color: transparent;
 } */
 
-nav ul {
+.site-nav ul {
   list-style: none;
   display: flex;
 }
 
-nav ul li {
+.site-nav ul li {
   margin-left: 1.8rem;
 }
 
-nav ul li a {
+.site-nav ul li a {
   text-decoration: none;
   color: #d9d8c9;
   font-size: .72rem;
@@ -67,10 +67,10 @@ nav ul li a {
   padding: 8px 0;
 }
 
-nav ul li a { position: relative; }
-nav ul li a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: #e47c45; transition: right .3s var(--ease); }
-nav ul li a:hover::after, nav ul li a.active::after { right: 0; }
-nav ul li a:hover {
+.site-nav ul li a { position: relative; }
+.site-nav ul li a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: #e47c45; transition: right .3s var(--ease); }
+.site-nav ul li a:hover::after, .site-nav ul li a.active::after { right: 0; }
+.site-nav ul li a:hover {
   color: #e47c45;
 }
 
@@ -168,13 +168,13 @@ nav ul li a:hover {
 }
 
 @media screen and (max-width: 900px) {
-  nav { padding-left: 24px; padding-right: 24px; }
+  .site-nav { padding-left: 24px; padding-right: 24px; }
 
   .hamburger {
     display: block;
   }
 
-  nav ul {
+  .site-nav ul {
     display: none;
   }
 
@@ -182,9 +182,9 @@ nav ul li a:hover {
 }
 
 @media screen and (max-width: 520px) {
-  nav { min-height: 68px; padding: 9px 18px; }
+  .site-nav { min-height: 68px; padding: 9px 18px; }
 
-  nav .logo a { width: 44px; height: 44px; }
+  .site-nav .logo a { width: 44px; height: 44px; }
   .logo-name { font-size: .52rem; margin-left: 9px; }
 
   .menubar { padding: 115px 28px; }
@@ -192,7 +192,7 @@ nav ul li a:hover {
   .menubar ul li { margin-bottom: 26px; }
   .menubar ul li a { display: block; padding: 10px 0; }
 }
-nav ul li a.active, .menubar ul li a.active { color: #e47c45; }
+.site-nav ul li a.active, .menubar ul li a.active { color: #e47c45; }
 .menubar { visibility: hidden; transition: left .4s ease, visibility 0s linear .4s; }
 .menubar-active { visibility: visible; transition: left .4s ease; }
 .menu-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, .45); z-index: 3; }

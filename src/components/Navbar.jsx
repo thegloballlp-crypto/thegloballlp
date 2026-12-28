@@ -36,7 +36,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav aria-label="Primary">
+      <nav className="site-nav" aria-label="Primary">
         <div className="logo">
           <Link to="/" aria-label="Global Production and Distribution home">
             <img src={logo} alt="" width="50" height="50" />

@@ -1,6 +1,6 @@
 import "./App.css";
 import { lazy, Suspense } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Loader from "./components/Loader";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -14,7 +14,7 @@ const NotFound = lazy(() => import("./pages/Error"));
 
 function App() {
   return (
-    <Router>
+    <>
       <a className="skip-link" href="#main">Skip to content</a>
       <RouteEffects />
       <Navbar />
@@ -29,7 +29,7 @@ function App() {
         </Routes>
       </Suspense>
       <Footer />
-    </Router>
+    </>
   );
 }
 

@@ -28,7 +28,7 @@ const Product = () => {
     <main id="main" className="product-page">
       <section className="catalogue-hero">
         <div className="catalogue-hero__copy">
-          <p className="eyebrow">Global Production & Distribution / 2025</p>
+          <p className="eyebrow">Jute bag catalogue</p>
           <h1>Carry a little more character.</h1>
           <p className="hero-summary">
             Thoughtful jute tote bags made for gifting, working, shopping and all the places your day takes you.
@@ -36,7 +36,7 @@ const Product = () => {
           <a className="button button--dark" href="#catalogue">Explore the range <span>↘</span></a>
         </div>
         <div className="catalogue-hero__image">
-          <img src={featuredProduct.image} alt={featuredProduct.name} fetchPriority="high" decoding="async" />
+          <img src={featuredProduct.image} alt={`${featuredProduct.name} ${featuredProduct.noun}`} fetchPriority="high" decoding="async" />
           <div className="image-note"><span>Featured collection</span><strong>Gift & designer totes</strong></div>
         </div>
       </section>
@@ -84,7 +84,7 @@ const Product = () => {
           <article className="product-card" key={`${product.category}-${product.id}-${index}`}>
             <div className="product-card__image">
               <span>{product.name}</span>
-              <img src={product.image} alt={`Jute tote bag ${product.name}`} loading="lazy" decoding="async" />
+              <img src={product.image} alt={`${product.name} ${product.noun}`} loading="lazy" decoding="async" />
             </div>
             <div className="product-card__details">
               <p>{categories.find((category) => category.id === product.category)?.label}</p>

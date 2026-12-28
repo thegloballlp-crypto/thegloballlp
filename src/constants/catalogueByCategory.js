@@ -105,54 +105,63 @@ export const jutePotli = [
 export const catalogueCategories = [
   {
     id: "shopping",
+    noun: "jute shopping bag",
     label: "Shopping & grocery",
     description: "Reusable everyday carry",
     products: shoppingAndGrocery,
   },
   {
     id: "gift",
+    noun: "designer jute gift bag",
     label: "Gift & designer",
     description: "Colourful thoughtful carry",
     products: giftAndDesigner,
   },
   {
     id: "office",
+    noun: "jute office bag",
     label: "Office & laptop",
     description: "Smart workday companions",
     products: officeAndLaptop,
   },
   {
     id: "document",
+    noun: "jute document folder",
     label: "Document folders",
     description: "Neat, practical carry",
     products: documentFolders,
   },
   {
     id: "golden",
+    noun: "jute art tote bag",
     label: "Golden art",
     description: "Statement pieces",
     products: goldenArtTotes,
   },
   {
     id: "transparent",
+    noun: "transparent jute gift bag",
     label: "Transparent gift",
     description: "See-through, ready to go",
     products: transparentGiftBags,
   },
   {
     id: "side",
+    noun: "jute side bag",
     label: "Side bags",
     description: "Light, easy, hands-free",
     products: sideBags,
   },
   {
     id: "water",
+    noun: "jute bottle cover",
     label: "Bottle covers",
     description: "Carry your bottle",
     products: waterBottleCovers,
   },
   {
     id: "potli",
+    noun: "jute potli bag",
     label: "Jute potli",
     description: "Small bags, special moments",
     products: jutePotli,
@@ -160,5 +169,5 @@ export const catalogueCategories = [
 ];
 
 export const allCatalogueProducts = catalogueCategories.flatMap(
-  ({ id, products }) => products.map((item) => ({ ...item, category: id })),
+  ({ id, noun, products }) => products.map((item) => ({ ...item, category: id, noun })),
 );
