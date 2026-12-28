@@ -78,7 +78,7 @@ export const documentFolders = [
 export const sideBags = [
   product("GP1014", image1014, "Folk print zip-round padfolio with handles"),
   product("GP1027", image1027, "Blue printed work bag with shoulder strap"),
-  product("GP1031", newImage1031, "Folk print sling bag with zip pocket"),
+  product("GP1036", newImage1031, "Folk print sling bag with zip pocket"),
   product("GP1028", image1028, "Zip-round padfolio with handles"),
   product("GP1029", image1029, "Two-tone travel holdall with shoulder strap"),
 ];
