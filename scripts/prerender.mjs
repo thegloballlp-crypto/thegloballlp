@@ -30,12 +30,20 @@ const renderPage = async (url) => {
   throw new Error(`Prerender failed for ${url}`);
 };
 
+// Collects a page's CSS including files that came in through shared chunks.
+const cssFor = (key, seen = new Set()) => {
+  if (seen.has(key)) return [];
+  seen.add(key);
+  const { imports = [], css = [] } = manifest[key];
+  return [...imports.flatMap((item) => cssFor(item, seen)), ...css];
+};
+
 const assetTags = (source) => {
-  const chunk = manifest[source];
-  if (!chunk) throw new Error(`No build output for ${source}`);
+  if (!manifest[source]) throw new Error(`No build output for ${source}`);
+  const css = [...new Set(cssFor(source))].filter((file) => !template.includes(`/${file}"`));
   return [
-    ...(chunk.css ?? []).map((file) => `<link rel="stylesheet" crossorigin href="/${file}">`),
-    `<link rel="modulepreload" crossorigin href="/${chunk.file}">`,
+    ...css.map((file) => `<link rel="stylesheet" crossorigin href="/${file}">`),
+    `<link rel="modulepreload" crossorigin href="/${manifest[source].file}">`,
   ].join("\n    ");
 };
 
@@ -75,18 +83,20 @@ const build = (url, page, source, html) =>
     .replace("</head>", () => `  ${assetTags(source)}\n  </head>`)
     .replace(ROOT, () => `<div id="root"${url === null ? "" : ` data-path="${url}"`}>${html}</div>`);
 
-const outputs = {
-  "/": ["index.html", "src/pages/Home.jsx"],
-  "/product": ["product.html", "src/pages/Product.jsx"],
-  "/terms": ["terms.html", "src/pages/About.jsx"],
-  "/contact": ["contact.html", "src/pages/Contact.jsx"],
+const sources = {
+  "/": "src/pages/Home.jsx",
+  "/product": "src/pages/Product.jsx",
+  "/terms": "src/pages/About.jsx",
+  "/contact": "src/pages/Contact.jsx",
 };
 
 const sitemap = [];
 for (const [url, page] of Object.entries(PAGES)) {
-  const [file, source] = outputs[url];
+  const source = sources[url] ?? "src/pages/Category.jsx";
+  const file = path.join(dist, url === "/" ? "index.html" : `${url.slice(1)}.html`);
   const html = await renderPage(url);
-  await fs.writeFile(path.join(dist, file), build(url, page, source, html));
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  await fs.writeFile(file, build(url, page, source, html));
   const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
   const images = [...new Set([...main.matchAll(/<img[^>]* src="(\/[^"]+)"/g)].map((match) => match[1]))];
   sitemap.push(

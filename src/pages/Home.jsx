@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import "../styles/home.css";
 import { allCatalogueProducts, giftAndDesigner, officeAndLaptop, goldenArtTotes, sideBags } from "../constants/catalogueByCategory";
+import { categoryPathById } from "../constants/categories";
 import ImageCollege from "../components/ImageCollege";
 import heroImage from "../constants/images/IMG-20250123-WA0015.jpg";
 import statementImage from "../constants/images/IMG-20250123-WA0016.jpg";
@@ -41,15 +42,15 @@ const Home = () => {
       </section>
 
       <section className="home-category home-category--warm">
-        <div className="home-category__intro"><p className="eyebrow">01 / Gift & designer</p><h2>Colour that<br /><em>travels.</em></h2><Link to="/product">Explore gift bags ↗</Link></div>
+        <div className="home-category__intro"><p className="eyebrow">01 / Gift & designer</p><h2>Colour that<br /><em>travels.</em></h2><Link to={categoryPathById("gift")}>Explore gift bags ↗</Link></div>
         <ImageCollege products={giftAndDesigner.slice(0, 4)} noun="designer jute gift bag" showLabels={false} />
       </section>
       <section className="home-category home-category--light">
         <ImageCollege products={officeAndLaptop.slice(0, 4)} noun="jute office bag" showLabels={false} />
-        <div className="home-category__intro"><p className="eyebrow">02 / Office & laptop</p><h2>Work, with<br /><em>good taste.</em></h2><Link to="/product">Explore office bags ↗</Link></div>
+        <div className="home-category__intro"><p className="eyebrow">02 / Office & laptop</p><h2>Work, with<br /><em>good taste.</em></h2><Link to={categoryPathById("office")}>Explore office bags ↗</Link></div>
       </section>
       <section className="home-category home-category--dark">
-        <div className="home-category__intro"><p className="eyebrow">03 / Black & gold art</p><h2>Carry a<br /><em>conversation.</em></h2><Link to="/product">Explore art bags ↗</Link></div>
+        <div className="home-category__intro"><p className="eyebrow">03 / Black & gold art</p><h2>Carry a<br /><em>conversation.</em></h2><Link to={categoryPathById("golden")}>Explore art bags ↗</Link></div>
         <ImageCollege products={[...goldenArtTotes, sideBags[0]]} noun="jute art tote bag" showLabels={false} />
       </section>
 

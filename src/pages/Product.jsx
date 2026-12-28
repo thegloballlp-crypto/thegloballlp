@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { allCatalogueProducts, catalogueCategories } from "../constants/catalogueByCategory";
+import CategoryLinks from "../components/CategoryLinks";
+import ProductCard from "../components/ProductCard";
 import "../styles/product.css";
 
 const categories = [
@@ -19,7 +21,7 @@ const Product = () => {
 
     return catalogueProducts.filter((product) => {
       const matchesCategory = activeCategory === "all" || product.category === activeCategory;
-      const matchesSearch = !normalizedSearch || `${product.name} ${product.id}`.toLowerCase().includes(normalizedSearch);
+      const matchesSearch = !normalizedSearch || `${product.name} ${product.detail} ${product.noun}`.toLowerCase().includes(normalizedSearch);
       return matchesCategory && matchesSearch;
     });
   }, [activeCategory, searchTerm]);
@@ -81,17 +83,11 @@ const Product = () => {
 
       <section className="product-grid">
         {filteredProducts.map((product, index) => (
-          <article className="product-card" key={`${product.category}-${product.id}-${index}`}>
-            <div className="product-card__image">
-              <span>{product.name}</span>
-              <img src={product.image} alt={`${product.name} ${product.noun}`} loading="lazy" decoding="async" />
-            </div>
-            <div className="product-card__details">
-              <p>{categories.find((category) => category.id === product.category)?.label}</p>
-              <h3>{product.name}</h3>
-              <Link to={`/contact?product=${encodeURIComponent(product.id)}`}>Enquire <span>↗</span></Link>
-            </div>
-          </article>
+          <ProductCard
+            key={`${product.category}-${product.id}-${index}`}
+            product={product}
+            note={categories.find((category) => category.id === product.category)?.label}
+          />
         ))}
       </section>
 
@@ -101,6 +97,8 @@ const Product = () => {
           <p>Try a different search term or browse all products.</p>
         </div>
       )}
+
+      <CategoryLinks title="Shop by type" />
 
       <section className="catalogue-cta">
         <div>

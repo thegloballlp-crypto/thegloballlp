@@ -1,0 +1,26 @@
+.category-hero { background: #e8c6a1; padding: 56px max(6vw, 32px); display: grid; grid-template-columns: 1.2fr .8fr; gap: 6vw; align-items: center; }
+.category-hero h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(2.6rem, 5.2vw, 5.2rem); line-height: 1; letter-spacing: -.035em; max-width: 720px; }
+.category-hero h1 em { display: block; color: var(--forest); }
+.category-hero > div > p { max-width: 460px; font-size: 1.05rem; line-height: 1.6; margin: 26px 0 30px; }
+.category-hero > img { display: block; justify-self: end; width: min(100%, 440px); height: auto; aspect-ratio: 1 / 1; max-height: 58vh; object-fit: contain; padding: 10px; background: #e8e3d8; box-shadow: 0 20px 36px rgba(25, 35, 29, .14); }
+.breadcrumb { font-size: .8rem; margin-bottom: 26px; }
+.breadcrumb a, .category-info a { color: inherit; }
+
+.category-info { max-width: 1120px; margin: auto; padding: 56px 32px 80px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1.2fr .8fr 1.2fr; gap: 48px; }
+.category-info h2, .category-links h2 { font-family: Georgia, serif; font-weight: 500; font-size: 1.6rem; margin-bottom: 16px; }
+.category-info p, .category-info li { color: #59625b; line-height: 1.65; }
+.category-info li { padding: 4px 0; }
+
+.category-links { max-width: 1120px; margin: auto; padding: 0 32px 90px; }
+.category-links ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.category-links a { display: grid; gap: 6px; height: 100%; padding: 18px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: background-color .25s ease, color .25s ease; }
+.category-links a:hover { background: var(--forest); color: #fff; }
+.category-links span { font-size: .8rem; opacity: .8; }
+
+@media (max-width: 760px) {
+  .category-hero { grid-template-columns: 1fr; padding: 36px 20px 44px; gap: 34px; }
+  .category-hero > img { justify-self: start; width: 100%; max-height: 44vh; }
+  .category-info { grid-template-columns: 1fr; gap: 34px; padding: 44px 20px 60px; }
+  .category-links { padding: 0 20px 64px; }
+  .category-links ul { grid-template-columns: 1fr 1fr; }
+}

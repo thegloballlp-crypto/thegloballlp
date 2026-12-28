@@ -1,3 +1,4 @@
+import { categories } from "./categories";
 import image1001 from "./images/IMG-20250123-WA0004.jpg";
 import image1002 from "./images/IMG-20250123-WA0005.jpg";
 import image1003 from "./images/IMG-20250123-WA0006.jpg";
@@ -36,137 +37,86 @@ import image1034 from "./images/catalogue-additions/GP1034.jpg";
 import image1035 from "./images/catalogue-additions/GP1035.jpg";
 import image1036 from "./images/IMG-20250123-WA0022.jpg";
 
-const product = (id, image) => ({ id, name: id, image });
+// detail: short description of the design, used for image text and category pages.
+const product = (id, image, detail) => ({ id, name: id, image, detail });
 
 export const shoppingAndGrocery = [
-  product("GP1001", image1001),
-  product("GP1002", image1002),
-  product("GP1003", image1003),
-  product("GP1018", image1018),
-  product("GP1016", image1016),
-  product("GP1019", image1019),
-  product("G1L1022", image1022)
+  product("GP1001", image1001, "Mushroom print tote with long handles"),
+  product("GP1002", image1002, "Butterfly print tote with long handles"),
+  product("GP1003", image1003, "Om print tote with patterned side panels"),
+  product("GP1018", image1018, "Plain natural bag with rope-style handles"),
+  product("GP1016", image1016, "Natural bag with dark trim"),
+  product("GP1019", image1019, "Plain light natural bag"),
+  product("G1L1022", image1022, "Purple bag with white sun print")
 ];
 
 export const giftAndDesigner = [
-  product("GP1005", image1005),
-  product("GP1006", image1006),
-  product("GP1004", image1004),
-  product("GP1023", image1023),
-  product("G1L1024", image1024),
+  product("GP1005", image1005, "Red bag with panda print"),
+  product("GP1006", image1006, "Yellow bag with blue tassel and patterned border"),
+  product("GP1004", image1004, "Yellow bag with decorative handle and border"),
+  product("GP1023", image1023, "Red bag with gold elephant print"),
+  product("G1L1024", image1024, "Red and natural Christmas print bag"),
 ];
 
 export const officeAndLaptop = [
-  product("GP1007", image1007),
-  product("GP1008", image1008),
-  product("GP1009", image1009),
-  product("GP1015", image1015),
+  product("GP1007", image1007, "Briefcase with metal clasp"),
+  product("GP1008", image1008, "Structured handbag with blue handles"),
+  product("GP1009", image1009, "Shoulder bag with front pocket"),
+  product("GP1015", image1015, "Flap-over messenger bag with orange panel"),
 ];
 
 export const documentFolders = [
-  product("GP1017", image1017),
-  product("GP1010", image1010),
-  product("G1K1011", image1011),
-  product("G1K1012", image1012),
-  product("GP1013", image1013),
-  product("GP1030", image1030),
-  product("GP1031", image1031),
+  product("GP1017", image1017, "Envelope folder with red piping"),
+  product("GP1010", image1010, "Button-close folder with woven border"),
+  product("G1K1011", image1011, "Book-style folder with woven border"),
+  product("G1K1012", image1012, "Slim folder with decorative corner"),
+  product("GP1013", image1013, "Fold-out folder with inside pockets"),
+  product("GP1030", image1030, "Envelope folder with leaf print and yellow piping"),
+  product("GP1031", image1031, "Envelope folder with floral print and green piping"),
 ];
 
 export const sideBags = [
-  product("GP1014", image1014),
-  product("GP1027", image1027),
-  product("GP1031", newImage1031),
-  product("GP1028", image1028),
-  product("GP1029", image1029),
+  product("GP1014", image1014, "Folk print zip-round padfolio with handles"),
+  product("GP1027", image1027, "Blue printed work bag with shoulder strap"),
+  product("GP1031", newImage1031, "Folk print sling bag with zip pocket"),
+  product("GP1028", image1028, "Zip-round padfolio with handles"),
+  product("GP1029", image1029, "Two-tone travel holdall with shoulder strap"),
 ];
 
 export const transparentGiftBags = [
-  product("GP1026", image1026),
-  product("G1L1025", image1025),
+  product("GP1026", image1026, "Clear-front bag with soft handles"),
+  product("G1L1025", image1025, "Compact bag with lace-trimmed clear pocket"),
 ];
 
 export const goldenArtTotes = [
-  product("GP1021", image1021),
-  product("GP1020", image1020),
-  product("GP1022", image1036),
+  product("GP1021", image1021, "Black tote with gold fish design"),
+  product("GP1020", image1020, "Black tote with gold mandala"),
+  product("GP1022", image1036, "Black tote with gold peacock"),
 ];
 
 export const waterBottleCovers = [
-  product("GP1032", image1032),
-  product("GP1035", image1035),
+  product("GP1032", image1032, "Plain natural bottle bag"),
+  product("GP1035", image1035, "Multicoloured printed bottle bag"),
 ];
 
 export const jutePotli = [
-  product("GP1033", image1033),
-  product("GP1034", image1034),
+  product("GP1033", image1033, "Flat drawstring pouch"),
+  product("GP1034", image1034, "Rounded drawstring pouch"),
 ];
 
-export const catalogueCategories = [
-  {
-    id: "shopping",
-    noun: "jute shopping bag",
-    label: "Shopping & grocery",
-    description: "Reusable everyday carry",
-    products: shoppingAndGrocery,
-  },
-  {
-    id: "gift",
-    noun: "designer jute gift bag",
-    label: "Gift & designer",
-    description: "Colourful thoughtful carry",
-    products: giftAndDesigner,
-  },
-  {
-    id: "office",
-    noun: "jute office bag",
-    label: "Office & laptop",
-    description: "Smart workday companions",
-    products: officeAndLaptop,
-  },
-  {
-    id: "document",
-    noun: "jute document folder",
-    label: "Document folders",
-    description: "Neat, practical carry",
-    products: documentFolders,
-  },
-  {
-    id: "golden",
-    noun: "jute art tote bag",
-    label: "Golden art",
-    description: "Statement pieces",
-    products: goldenArtTotes,
-  },
-  {
-    id: "transparent",
-    noun: "transparent jute gift bag",
-    label: "Transparent gift",
-    description: "See-through, ready to go",
-    products: transparentGiftBags,
-  },
-  {
-    id: "side",
-    noun: "jute side bag",
-    label: "Side bags",
-    description: "Light, easy, hands-free",
-    products: sideBags,
-  },
-  {
-    id: "water",
-    noun: "jute bottle cover",
-    label: "Bottle covers",
-    description: "Carry your bottle",
-    products: waterBottleCovers,
-  },
-  {
-    id: "potli",
-    noun: "jute potli bag",
-    label: "Jute potli",
-    description: "Small bags, special moments",
-    products: jutePotli,
-  },
-];
+const productsByCategory = {
+  shopping: shoppingAndGrocery,
+  gift: giftAndDesigner,
+  office: officeAndLaptop,
+  document: documentFolders,
+  side: sideBags,
+  transparent: transparentGiftBags,
+  golden: goldenArtTotes,
+  water: waterBottleCovers,
+  potli: jutePotli,
+};
+
+export const catalogueCategories = categories.map((category) => ({ ...category, products: productsByCategory[category.id] }));
 
 export const allCatalogueProducts = catalogueCategories.flatMap(
   ({ id, noun, products }) => products.map((item) => ({ ...item, category: id, noun })),

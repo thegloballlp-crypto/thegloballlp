@@ -1,5 +1,7 @@
 // Single source of truth for page metadata. Used in the browser (RouteEffects)
 // and at build time (scripts/prerender.mjs).
+import { categories, categoryPath } from "./categories.js";
+
 export const SITE_URL = "https://thegloballlp.in";
 export const SITE_NAME = "Global Production and Distribution LLP";
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
@@ -17,6 +19,12 @@ export const PAGES = {
     description:
       "Browse our jute bag catalogue: shopping totes, gift and designer bags, office and laptop bags, document folders, bottle covers and potli bags.",
   },
+  ...Object.fromEntries(
+    categories.map((category) => [
+      categoryPath(category),
+      { name: category.label, title: category.title, description: category.metaDescription, parent: "/product" },
+    ])
+  ),
   "/terms": {
     name: "Terms & Conditions",
     title: "Order Terms & Conditions | Global Production and Distribution LLP",
@@ -71,7 +79,7 @@ export const structuredData = (path) => {
       publisher: { "@id": business["@id"] },
     },
     {
-      "@type": { "/product": "CollectionPage", "/contact": "ContactPage" }[path] ?? "WebPage",
+      "@type": path.startsWith("/product") ? "CollectionPage" : path === "/contact" ? "ContactPage" : "WebPage",
       "@id": `${pageUrl(path)}#webpage`,
       url: pageUrl(path),
       name: page.title,
@@ -82,12 +90,15 @@ export const structuredData = (path) => {
     },
   ];
   if (path !== "/") {
+    const trail = ["/", page.parent, path].filter(Boolean);
     graph.push({
       "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
-        { "@type": "ListItem", position: 2, name: page.name, item: pageUrl(path) },
-      ],
+      itemListElement: trail.map((step, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: PAGES[step].name,
+        item: pageUrl(step),
+      })),
     });
   }
   return { "@context": "https://schema.org", "@graph": graph };
